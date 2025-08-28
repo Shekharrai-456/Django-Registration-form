@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+{% extends '../myapp/base.html' %}
+{% block title_block %}
+home
+{% endblock %}
+{% block child_block %}
+<h1>login to enter</h1>
+<div class="container">
+<form action="{% url 'dashboard'%}" method="POST">
+ {% csrf_token %}
+{{form.as_p}}
+<button type="submit">Login</button>
+</form>
+</div>
+{% endblock %}
